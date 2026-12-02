@@ -6,5 +6,6 @@ const router: Router = Router();
 
 router.use(UsuarioRoutes);
 router.use(OrganizacaoRoutes);
+router.use(MembroOrganizacaoRoutes);
 
 export default router;
