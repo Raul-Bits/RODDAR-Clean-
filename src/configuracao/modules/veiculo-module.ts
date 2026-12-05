@@ -6,15 +6,13 @@ import { VeiculoController } from "../../infraestrutura/web/express/controle/Vei
 
 export const veiculoRepositorio = new VeiculoBD();
 
-export function criarVeiculoController(): VeiculoController {
-    const cadastrarVeiculo = new CadastrarVeiculo(
-        veiculoRepositorio,
-        organizacaoRepositorio
-    );
-    const listarVeiculos = new ListarVeiculosOrganizacao(
-        veiculoRepositorio,
-        organizacaoRepositorio
-    );
+const cadastrarVeiculo = new CadastrarVeiculo(
+    veiculoRepositorio,
+    organizacaoRepositorio
+);
+const listarVeiculos = new ListarVeiculosOrganizacao(
+    veiculoRepositorio,
+    organizacaoRepositorio
+);
 
-    return new VeiculoController(cadastrarVeiculo, listarVeiculos);
-}
+export const veiculoController = new VeiculoController(cadastrarVeiculo, listarVeiculos);

@@ -5,8 +5,9 @@ import { OrganizacaoController } from "../../infraestrutura/web/express/controle
 
 export const organizacaoRepositorio = new OrganizacaoBD();
 
-export function criarOrganizacaoController(): OrganizacaoController {
-    const criarOrganizacao = new CriarOrganizacao(usuarioRepositorio, organizacaoRepositorio);
+const criarOrganizacao = new CriarOrganizacao(
+    usuarioRepositorio,
+    organizacaoRepositorio
+);
 
-    return new OrganizacaoController(criarOrganizacao);
-}
+export const organizacaoController = new OrganizacaoController(criarOrganizacao);

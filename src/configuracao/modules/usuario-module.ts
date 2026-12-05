@@ -5,9 +5,7 @@ import { UsuarioController } from "../../infraestrutura/web/express/controle/Usu
 
 export const usuarioRepositorio = new UsuarioBD();
 
-export function criarUsuarioController(): UsuarioController {
-    const cadastrarUsuario = new CadastrarUsuario(usuarioRepositorio);
-    const autenticarUsuario = new AutenticarUsuario(usuarioRepositorio);
+const cadastrarUsuario = new CadastrarUsuario(usuarioRepositorio);
+const autenticarUsuario = new AutenticarUsuario(usuarioRepositorio);
 
-    return new UsuarioController(cadastrarUsuario, autenticarUsuario);
-}
+export const usuarioController = new UsuarioController(cadastrarUsuario, autenticarUsuario);

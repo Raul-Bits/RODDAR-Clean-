@@ -7,16 +7,17 @@ import { MembroOrganizacaoController } from "../../infraestrutura/web/express/co
 
 export const membroRepositorio = new MembroOrganizacaoBD();
 
-export function criarMembroOrganizacaoController(): MembroOrganizacaoController {
-    const vincularMembro = new VincularMembro(
-        membroRepositorio,
-        organizacaoRepositorio,
-        usuarioRepositorio
-    );
-    const listarMembros = new ListarMembrosOrganizacao(
-        membroRepositorio,
-        organizacaoRepositorio
-    );
+const vincularMembro = new VincularMembro(
+    membroRepositorio,
+    organizacaoRepositorio,
+    usuarioRepositorio
+);
+const listarMembros = new ListarMembrosOrganizacao(
+    membroRepositorio,
+    organizacaoRepositorio
+);
 
-    return new MembroOrganizacaoController(vincularMembro, listarMembros);
-}
+export const membroOrganizacaoController = new MembroOrganizacaoController(
+    vincularMembro,
+    listarMembros
+);

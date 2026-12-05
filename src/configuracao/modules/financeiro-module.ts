@@ -18,55 +18,53 @@ export const categoriaRepositorio = new CategoriaDespesaBD();
 export const receitaRepositorio = new ReceitaBD();
 export const despesaRepositorio = new DespesaBD();
 
-export function criarFinanceiroController(): FinanceiroController {
-    const listarCategorias = new ListarCategoriasOrganizacao(
-        categoriaRepositorio,
-        organizacaoRepositorio
-    );
-    const registrarReceita = new RegistrarReceita(
-        receitaRepositorio,
-        viagemRepositorio
-    );
-    const listarReceitas = new ListarReceitasViagem(
-        receitaRepositorio,
-        viagemRepositorio
-    );
-    const atualizarReceita = new AtualizarReceita(
-        receitaRepositorio,
-        viagemRepositorio
-    );
-    const excluirReceita = new ExcluirReceita(
-        receitaRepositorio,
-        viagemRepositorio
-    );
-    const registrarDespesa = new RegistrarDespesa(
-        despesaRepositorio,
-        viagemRepositorio,
-        categoriaRepositorio
-    );
-    const listarDespesas = new ListarDespesasViagem(
-        despesaRepositorio,
-        viagemRepositorio
-    );
-    const atualizarDespesa = new AtualizarDespesa(
-        despesaRepositorio,
-        viagemRepositorio,
-        categoriaRepositorio
-    );
-    const excluirDespesa = new ExcluirDespesa(
-        despesaRepositorio,
-        viagemRepositorio
-    );
+const listarCategorias = new ListarCategoriasOrganizacao(
+    categoriaRepositorio,
+    organizacaoRepositorio
+);
+const registrarReceita = new RegistrarReceita(
+    receitaRepositorio,
+    viagemRepositorio
+);
+const listarReceitas = new ListarReceitasViagem(
+    receitaRepositorio,
+    viagemRepositorio
+);
+const atualizarReceita = new AtualizarReceita(
+    receitaRepositorio,
+    viagemRepositorio
+);
+const excluirReceita = new ExcluirReceita(
+    receitaRepositorio,
+    viagemRepositorio
+);
+const registrarDespesa = new RegistrarDespesa(
+    despesaRepositorio,
+    viagemRepositorio,
+    categoriaRepositorio
+);
+const listarDespesas = new ListarDespesasViagem(
+    despesaRepositorio,
+    viagemRepositorio
+);
+const atualizarDespesa = new AtualizarDespesa(
+    despesaRepositorio,
+    viagemRepositorio,
+    categoriaRepositorio
+);
+const excluirDespesa = new ExcluirDespesa(
+    despesaRepositorio,
+    viagemRepositorio
+);
 
-    return new FinanceiroController(
-        listarCategorias,
-        registrarReceita,
-        listarReceitas,
-        atualizarReceita,
-        excluirReceita,
-        registrarDespesa,
-        listarDespesas,
-        atualizarDespesa,
-        excluirDespesa
-    );
-}
+export const financeiroController = new FinanceiroController(
+    listarCategorias,
+    registrarReceita,
+    listarReceitas,
+    atualizarReceita,
+    excluirReceita,
+    registrarDespesa,
+    listarDespesas,
+    atualizarDespesa,
+    excluirDespesa
+);

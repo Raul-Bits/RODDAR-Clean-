@@ -11,26 +11,24 @@ import { ViagemController } from "../../infraestrutura/web/express/controle/Viag
 
 export const viagemRepositorio = new ViagemBD();
 
-export function criarViagemController(): ViagemController {
-    const criarViagem = new CriarViagem(
-        viagemRepositorio,
-        organizacaoRepositorio,
-        veiculoRepositorio,
-        membroRepositorio
-    );
-    const listarViagens = new ListarViagensOrganizacao(
-        viagemRepositorio,
-        organizacaoRepositorio
-    );
-    const iniciarViagem = new IniciarViagem(viagemRepositorio);
-    const concluirViagem = new ConcluirViagem(viagemRepositorio);
-    const cancelarViagem = new CancelarViagem(viagemRepositorio);
+const criarViagem = new CriarViagem(
+    viagemRepositorio,
+    organizacaoRepositorio,
+    veiculoRepositorio,
+    membroRepositorio
+);
+const listarViagens = new ListarViagensOrganizacao(
+    viagemRepositorio,
+    organizacaoRepositorio
+);
+const iniciarViagem = new IniciarViagem(viagemRepositorio);
+const concluirViagem = new ConcluirViagem(viagemRepositorio);
+const cancelarViagem = new CancelarViagem(viagemRepositorio);
 
-    return new ViagemController(
-        criarViagem,
-        listarViagens,
-        iniciarViagem,
-        concluirViagem,
-        cancelarViagem
-    );
-}
+export const viagemController = new ViagemController(
+    criarViagem,
+    listarViagens,
+    iniciarViagem,
+    concluirViagem,
+    cancelarViagem
+);

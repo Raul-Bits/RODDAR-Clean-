@@ -1,19 +1,19 @@
-import { criarUsuarioController } from "./modules/usuario-module";
-import { criarOrganizacaoController } from "./modules/organizacao-module";
-import { criarMembroOrganizacaoController } from "./modules/membro-module";
-import { criarVeiculoController } from "./modules/veiculo-module";
-import { criarViagemController } from "./modules/viagem-module";
-import { criarFinanceiroController } from "./modules/financeiro-module";
-import { criarComprovanteController } from "./modules/comprovante-module";
-import { criarResumoController } from "./modules/resumo-module";
+import { usuarioController } from "./modules/usuario-module";
+import { organizacaoController } from "./modules/organizacao-module";
+import { membroOrganizacaoController } from "./modules/membro-module";
+import { veiculoController } from "./modules/veiculo-module";
+import { viagemController } from "./modules/viagem-module";
+import { financeiroController } from "./modules/financeiro-module";
+import { comprovanteController } from "./modules/comprovante-module";
+import { resumoController } from "./modules/resumo-module";
 
 export const controles = {
-    usuarioController: criarUsuarioController(),
-    organizacaoController: criarOrganizacaoController(),
-    membroOrganizacaoController: criarMembroOrganizacaoController(),
-    veiculoController: criarVeiculoController(),
-    viagemController: criarViagemController(),
-    financeiroController: criarFinanceiroController(),
-    comprovanteController: criarComprovanteController(),
-    resumoController: criarResumoController(),
+    usuarioController,
+    organizacaoController,
+    membroOrganizacaoController,
+    veiculoController,
+    viagemController,
+    financeiroController,
+    comprovanteController,
+    resumoController,
 };
